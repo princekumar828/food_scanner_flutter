@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary app colors -->
+    <color name="splash_background">#1E1E1E</color>
+    <color name="primary_green">#4CAF50</color>
+    <color name="accent_color">#66BB6A</color>
+</resources>
