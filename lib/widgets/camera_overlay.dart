@@ -9,23 +9,44 @@ class CameraOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // Dark overlay
-        Container(color: Colors.black.withOpacity(0.5)),
+        // Dark overlay with subtle gradient
+        Container(
+          decoration: BoxDecoration(
+            gradient: RadialGradient(
+              center: Alignment.center,
+              radius: 1.2,
+              colors: [
+                Colors.black.withOpacity(0.3),
+                Colors.black.withOpacity(0.7),
+              ],
+            ),
+          ),
+        ),
 
-        // Clear scanning area
+        // Clear scanning area with modern styling
         Center(
           child: Container(
             width: scanAreaSize,
             height: scanAreaSize,
             decoration: BoxDecoration(
               color: Colors.transparent,
-              border: Border.all(color: Colors.white, width: 2),
-              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.8),
+                width: 2,
+              ),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0xFF2E7D8A).withOpacity(0.3),
+                  blurRadius: 20,
+                  spreadRadius: 2,
+                ),
+              ],
             ),
           ),
         ),
 
-        // Corner indicators
+        // Modern corner indicators with nutrition theme
         Center(
           child: SizedBox(
             width: scanAreaSize,
@@ -37,12 +58,15 @@ class CameraOverlay extends StatelessWidget {
                   top: -2,
                   left: -2,
                   child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
                       border: Border(
-                        top: BorderSide(color: Colors.green, width: 4),
-                        left: BorderSide(color: Colors.green, width: 4),
+                        top: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                        left: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                      ),
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(24),
                       ),
                     ),
                   ),
@@ -53,12 +77,15 @@ class CameraOverlay extends StatelessWidget {
                   top: -2,
                   right: -2,
                   child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
                       border: Border(
-                        top: BorderSide(color: Colors.green, width: 4),
-                        right: BorderSide(color: Colors.green, width: 4),
+                        top: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                        right: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                      ),
+                      borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(24),
                       ),
                     ),
                   ),
@@ -69,12 +96,15 @@ class CameraOverlay extends StatelessWidget {
                   bottom: -2,
                   left: -2,
                   child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(color: Colors.green, width: 4),
-                        left: BorderSide(color: Colors.green, width: 4),
+                        bottom: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                        left: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                      ),
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(24),
                       ),
                     ),
                   ),
@@ -85,18 +115,38 @@ class CameraOverlay extends StatelessWidget {
                   bottom: -2,
                   right: -2,
                   child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(color: Colors.green, width: 4),
-                        right: BorderSide(color: Colors.green, width: 4),
+                        bottom: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                        right: BorderSide(color: Color(0xFF2E7D8A), width: 5),
+                      ),
+                      borderRadius: BorderRadius.only(
+                        bottomRight: Radius.circular(24),
                       ),
                     ),
                   ),
                 ),
               ],
             ),
+          ),
+        ),
+
+        // Center scanning indicator
+        Center(
+          child: Container(
+            width: 60,
+            height: 60,
+            decoration: BoxDecoration(
+              color: Color(0xFF2E7D8A).withOpacity(0.2),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: Color(0xFF2E7D8A).withOpacity(0.6),
+                width: 2,
+              ),
+            ),
+            child: Icon(Icons.auto_graph, color: Color(0xFF2E7D8A), size: 28),
           ),
         ),
       ],

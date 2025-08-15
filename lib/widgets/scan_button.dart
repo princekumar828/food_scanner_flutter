@@ -16,74 +16,67 @@ class ScanButton extends StatelessWidget {
     return AnimatedContainer(
       duration: AppConstants.animationDuration,
       child: Card(
-        elevation: 8,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppConstants.borderRadius),
-        ),
+        elevation: 12,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: isScanning
-                  ? [Colors.orange, Colors.deepOrange]
-                  : [
-                      Theme.of(context).primaryColor,
-                      Theme.of(context).primaryColor.withOpacity(0.8),
-                    ],
+                  ? [
+                      Color(0xFF2E7D8A).withOpacity(0.7),
+                      Color(0xFF1A5B65).withOpacity(0.7),
+                    ]
+                  : [Color(0xFF2E7D8A), Color(0xFF1A5B65)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(AppConstants.borderRadius),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
             boxShadow: [
               BoxShadow(
-                color:
-                    (isScanning
-                            ? Colors.orange
-                            : Theme.of(context).primaryColor)
-                        .withOpacity(0.3),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
+                color: Color(0xFF2E7D8A).withOpacity(0.4),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
               ),
             ],
           ),
           child: InkWell(
             onTap: isScanning ? null : onPressed,
-            borderRadius: BorderRadius.circular(AppConstants.borderRadius),
+            borderRadius: BorderRadius.circular(20),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if (isScanning) ...[
                   const SizedBox(
-                    width: 20,
-                    height: 20,
+                    width: 22,
+                    height: 22,
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                      strokeWidth: 2,
+                      strokeWidth: 2.5,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 14),
                   const Text(
-                    'Analyzing...',
+                    'AI Analyzing...',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
+                      letterSpacing: 0.5,
                     ),
                   ),
                 ] else ...[
-                  const Icon(
-                    Icons.camera_alt_rounded,
-                    color: Colors.white,
-                    size: 24,
-                  ),
-                  const SizedBox(width: 12),
+                  const Icon(Icons.auto_graph, color: Colors.white, size: 24),
+                  const SizedBox(width: 14),
                   const Text(
                     'Scan Food',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
+                      letterSpacing: 0.5,
                     ),
                   ),
                 ],

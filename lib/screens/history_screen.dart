@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/history_provider.dart';
-import '../utils/constants.dart';
 import 'result_screen.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
@@ -28,9 +27,23 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan History'),
-        backgroundColor: Theme.of(context).primaryColor,
+        title: Row(
+          children: [
+            Icon(Icons.history, color: Colors.white, size: 24),
+            const SizedBox(width: 8),
+            const Text('Nutrition History'),
+          ],
+        ),
+        backgroundColor: Color(0xFF2E7D8A),
         foregroundColor: Colors.white,
+        elevation: 0,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF2E7D8A), Color(0xFF1A5B65)],
+            ),
+          ),
+        ),
         actions: [
           if (historyState.items.isNotEmpty)
             PopupMenuButton<String>(
@@ -132,121 +145,136 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
   Widget _buildHistoryCard(ScanHistoryItem item) {
     return Card(
-      elevation: 4,
+      elevation: 8,
       margin: const EdgeInsets.only(bottom: 16),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppConstants.borderRadius),
-      ),
-      child: InkWell(
-        onTap: () => _openHistoryDetail(item),
-        borderRadius: BorderRadius.circular(AppConstants.borderRadius),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              // Image thumbnail
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            colors: [Colors.white, Colors.grey.shade50],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          border: Border.all(
+            color: Color(0xFF2E7D8A).withOpacity(0.1),
+            width: 1,
+          ),
+        ),
+        child: InkWell(
+          onTap: () => _openHistoryDetail(item),
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                // Image thumbnail
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: File(item.imagePath).existsSync()
+                        ? Image.file(File(item.imagePath), fit: BoxFit.cover)
+                        : Icon(
+                            Icons.image_not_supported,
+                            color: Colors.grey[400],
+                            size: 32,
+                          ),
                   ),
-                  child: File(item.imagePath).existsSync()
-                      ? Image.file(File(item.imagePath), fit: BoxFit.cover)
-                      : Icon(
-                          Icons.image_not_supported,
-                          color: Colors.grey[400],
-                          size: 32,
-                        ),
                 ),
-              ),
 
-              const SizedBox(width: 16),
+                const SizedBox(width: 16),
 
-              // Content
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Detected foods
-                    if (item.analysis.detectedFoods.isNotEmpty)
-                      Text(
-                        item.analysis.detectedFoods.join(', '),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                // Content
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Detected foods
+                      if (item.analysis.detectedFoods.isNotEmpty)
+                        Text(
+                          item.analysis.detectedFoods.join(', '),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        )
+                      else
+                        Text(
+                          'Unknown Food',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.grey[600],
+                          ),
                         ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      )
-                    else
-                      Text(
-                        'Unknown Food',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.grey[600],
+
+                      const SizedBox(height: 4),
+
+                      // Total nutrition summary
+                      if (item.analysis.totalNutrition.calories > 0)
+                        Text(
+                          '${item.analysis.totalNutrition.calories.toStringAsFixed(0)} cal • '
+                          '${item.analysis.totalNutrition.proteins.toStringAsFixed(1)}g protein',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
                         ),
-                      ),
 
-                    const SizedBox(height: 4),
+                      const SizedBox(height: 8),
 
-                    // Total nutrition summary
-                    if (item.analysis.totalNutrition.calories > 0)
+                      // Timestamp
                       Text(
-                        '${item.analysis.totalNutrition.calories.toStringAsFixed(0)} cal • '
-                        '${item.analysis.totalNutrition.proteins.toStringAsFixed(1)}g protein',
-                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                        _formatTimestamp(item.timestamp),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                       ),
+                    ],
+                  ),
+                ),
 
-                    const SizedBox(height: 8),
-
-                    // Timestamp
-                    Text(
-                      _formatTimestamp(item.timestamp),
-                      style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                // Actions
+                PopupMenuButton<String>(
+                  icon: Icon(Icons.more_vert, color: Colors.grey[400]),
+                  onSelected: (value) {
+                    if (value == 'delete') {
+                      _showDeleteDialog(item);
+                    } else if (value == 'view') {
+                      _openHistoryDetail(item);
+                    }
+                  },
+                  itemBuilder: (context) => [
+                    const PopupMenuItem(
+                      value: 'view',
+                      child: Row(
+                        children: [
+                          Icon(Icons.visibility, size: 18),
+                          SizedBox(width: 8),
+                          Text('View Details'),
+                        ],
+                      ),
+                    ),
+                    const PopupMenuItem(
+                      value: 'delete',
+                      child: Row(
+                        children: [
+                          Icon(Icons.delete, size: 18, color: Colors.red),
+                          SizedBox(width: 8),
+                          Text('Delete', style: TextStyle(color: Colors.red)),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-
-              // Actions
-              PopupMenuButton<String>(
-                icon: Icon(Icons.more_vert, color: Colors.grey[400]),
-                onSelected: (value) {
-                  if (value == 'delete') {
-                    _showDeleteDialog(item);
-                  } else if (value == 'view') {
-                    _openHistoryDetail(item);
-                  }
-                },
-                itemBuilder: (context) => [
-                  const PopupMenuItem(
-                    value: 'view',
-                    child: Row(
-                      children: [
-                        Icon(Icons.visibility, size: 18),
-                        SizedBox(width: 8),
-                        Text('View Details'),
-                      ],
-                    ),
-                  ),
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(Icons.delete, size: 18, color: Colors.red),
-                        SizedBox(width: 8),
-                        Text('Delete', style: TextStyle(color: Colors.red)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -273,7 +301,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => ResultScreen(imagePath: item.imagePath),
+          builder: (context) => ResultScreen(
+            imagePath: item.imagePath,
+            preCalculatedAnalysis: item.analysis,
+          ),
         ),
       );
     } else {

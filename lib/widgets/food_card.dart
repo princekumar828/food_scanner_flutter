@@ -102,7 +102,7 @@ class FoodCard extends StatelessWidget {
                   Expanded(
                     child: _buildNutritionItem(
                       'Protein',
-                      '${food.nutrition!.protein.toStringAsFixed(1)}',
+                      food.nutrition!.protein.toStringAsFixed(1),
                       'g',
                       Icons.fitness_center,
                       Colors.red,
@@ -117,7 +117,7 @@ class FoodCard extends StatelessWidget {
                   Expanded(
                     child: _buildNutritionItem(
                       'Carbs',
-                      '${food.nutrition!.carbs.toStringAsFixed(1)}',
+                      food.nutrition!.carbs.toStringAsFixed(1),
                       'g',
                       Icons.grain,
                       Colors.amber,
@@ -126,7 +126,7 @@ class FoodCard extends StatelessWidget {
                   Expanded(
                     child: _buildNutritionItem(
                       'Fat',
-                      '${food.nutrition!.fat.toStringAsFixed(1)}',
+                      food.nutrition!.fat.toStringAsFixed(1),
                       'g',
                       Icons.opacity,
                       Colors.blue,

@@ -20,18 +20,26 @@ class AnalysisState {
   final bool isLoading;
   final FoodAnalysis? analysis;
   final String? error;
+  final String? imagePath;
 
-  const AnalysisState({this.isLoading = false, this.analysis, this.error});
+  const AnalysisState({
+    this.isLoading = false,
+    this.analysis,
+    this.error,
+    this.imagePath,
+  });
 
   AnalysisState copyWith({
     bool? isLoading,
     FoodAnalysis? analysis,
     String? error,
+    String? imagePath,
   }) {
     return AnalysisState(
       isLoading: isLoading ?? this.isLoading,
       analysis: analysis ?? this.analysis,
       error: error,
+      imagePath: imagePath ?? this.imagePath,
     );
   }
 }
@@ -42,15 +50,15 @@ class AnalysisNotifier extends StateNotifier<AnalysisState> {
   AnalysisNotifier(this._apiService) : super(const AnalysisState());
 
   Future<void> analyzeImage(String imagePath) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true, error: null, imagePath: imagePath);
 
     try {
-      print('Starting image analysis for: $imagePath');
+      // Starting image analysis
       final analysis = await _apiService.analyzeFood(imagePath);
-      print('Analysis completed successfully');
+      // Analysis completed successfully
       state = state.copyWith(isLoading: false, analysis: analysis);
     } catch (e) {
-      print('Analysis failed with error: $e');
+      // Analysis failed - log error if needed for debugging
       String errorMessage = e.toString();
 
       // Clean up error messages for better user experience
@@ -65,6 +73,15 @@ class AnalysisNotifier extends StateNotifier<AnalysisState> {
     }
   }
 
+  void setPreCalculatedAnalysis(String imagePath, FoodAnalysis analysis) {
+    state = state.copyWith(
+      isLoading: false,
+      error: null,
+      imagePath: imagePath,
+      analysis: analysis,
+    );
+  }
+
   Future<void> saveToHistory(String imagePath, FoodAnalysis analysis) async {
     try {
       final box = Hive.box(AppConstants.scanHistoryBox);
@@ -77,8 +94,8 @@ class AnalysisNotifier extends StateNotifier<AnalysisState> {
 
       await box.add(historyItem);
     } catch (e) {
-      // Handle error silently or show notification
-      print('Error saving to history: $e');
+      // Handle error silently - could log to crash analytics in production
+      // Error saving to history
     }
   }
 

@@ -10,6 +10,14 @@ class FoodAnalysis {
   final int processingTimeMs;
   final DateTime timestamp;
 
+  // Enhanced data fields
+  final List<EnhancedNutritionData>? enhancedNutritionData;
+  final EnhancedTotalNutrition? enhancedTotalNutrition;
+  final MealAnalysis? mealAnalysis;
+  final HealthInsights? healthInsights;
+  final DashboardMetrics? dashboardMetrics;
+  final List<String>? personalizedSuggestions;
+
   FoodAnalysis({
     required this.success,
     required this.fileId,
@@ -21,6 +29,12 @@ class FoodAnalysis {
     required this.colorMap,
     required this.processingTimeMs,
     required this.timestamp,
+    this.enhancedNutritionData,
+    this.enhancedTotalNutrition,
+    this.mealAnalysis,
+    this.healthInsights,
+    this.dashboardMetrics,
+    this.personalizedSuggestions,
   });
 
   factory FoodAnalysis.fromJson(Map<String, dynamic> json) {
@@ -43,6 +57,26 @@ class FoodAnalysis {
       timestamp: json['timestamp'] != null
           ? DateTime.parse(json['timestamp'])
           : DateTime.now(),
+      enhancedNutritionData: json['enhanced_nutrition_data'] != null
+          ? (json['enhanced_nutrition_data'] as List)
+                .map((data) => EnhancedNutritionData.fromJson(data))
+                .toList()
+          : null,
+      enhancedTotalNutrition: json['enhanced_total_nutrition'] != null
+          ? EnhancedTotalNutrition.fromJson(json['enhanced_total_nutrition'])
+          : null,
+      mealAnalysis: json['meal_analysis'] != null
+          ? MealAnalysis.fromJson(json['meal_analysis'])
+          : null,
+      healthInsights: json['health_insights'] != null
+          ? HealthInsights.fromJson(json['health_insights'])
+          : null,
+      dashboardMetrics: json['dashboard_metrics'] != null
+          ? DashboardMetrics.fromJson(json['dashboard_metrics'])
+          : null,
+      personalizedSuggestions: json['personalized_suggestions'] != null
+          ? List<String>.from(json['personalized_suggestions'])
+          : null,
     );
   }
 
@@ -58,6 +92,7 @@ class FoodAnalysis {
       'color_map': colorMap,
       'processing_time_ms': processingTimeMs,
       'timestamp': timestamp.toIso8601String(),
+      // Note: Enhanced data fields are excluded from persistence for now
     };
   }
 
@@ -348,5 +383,235 @@ class TotalNutrition {
       'fat': fat,
       'carbs': carbs,
     };
+  }
+}
+
+// Enhanced nutrition data models for new API response
+class EnhancedNutritionData {
+  final String foodItem;
+  final int quantity;
+  final double estimatedWeightGrams;
+  final double calories;
+  final Macronutrients macronutrients;
+  final Micronutrients micronutrients;
+  final String servingSize;
+  final String preparationMethod;
+  final String freshnessQuality;
+  final String glycemicIndex;
+  final List<String> allergens;
+  final List<String> dietaryTags;
+  final int healthScore;
+  final String calorientDensity;
+
+  EnhancedNutritionData({
+    required this.foodItem,
+    required this.quantity,
+    required this.estimatedWeightGrams,
+    required this.calories,
+    required this.macronutrients,
+    required this.micronutrients,
+    required this.servingSize,
+    required this.preparationMethod,
+    required this.freshnessQuality,
+    required this.glycemicIndex,
+    required this.allergens,
+    required this.dietaryTags,
+    required this.healthScore,
+    required this.calorientDensity,
+  });
+
+  factory EnhancedNutritionData.fromJson(Map<String, dynamic> json) {
+    return EnhancedNutritionData(
+      foodItem: json['food_item'] ?? '',
+      quantity: json['quantity'] ?? 1,
+      estimatedWeightGrams:
+          (json['estimated_weight_grams'] as num?)?.toDouble() ?? 0.0,
+      calories: (json['calories'] as num?)?.toDouble() ?? 0.0,
+      macronutrients: Macronutrients.fromJson(json['macronutrients'] ?? {}),
+      micronutrients: Micronutrients.fromJson(json['micronutrients'] ?? {}),
+      servingSize: json['serving_size'] ?? '',
+      preparationMethod: json['preparation_method'] ?? '',
+      freshnessQuality: json['freshness_quality'] ?? '',
+      glycemicIndex: json['glycemic_index'] ?? '',
+      allergens: List<String>.from(json['allergens'] ?? []),
+      dietaryTags: List<String>.from(json['dietary_tags'] ?? []),
+      healthScore: json['health_score'] ?? 0,
+      calorientDensity: json['calorie_density'] ?? '',
+    );
+  }
+}
+
+class Macronutrients {
+  final double proteins;
+  final double carbohydrates;
+  final double dietaryFiber;
+  final double totalFat;
+  final double saturatedFat;
+  final double sugar;
+  final double sodium;
+
+  Macronutrients({
+    required this.proteins,
+    required this.carbohydrates,
+    required this.dietaryFiber,
+    required this.totalFat,
+    required this.saturatedFat,
+    required this.sugar,
+    required this.sodium,
+  });
+
+  factory Macronutrients.fromJson(Map<String, dynamic> json) {
+    return Macronutrients(
+      proteins: (json['proteins'] as num?)?.toDouble() ?? 0.0,
+      carbohydrates: (json['carbohydrates'] as num?)?.toDouble() ?? 0.0,
+      dietaryFiber: (json['dietary_fiber'] as num?)?.toDouble() ?? 0.0,
+      totalFat: (json['total_fat'] as num?)?.toDouble() ?? 0.0,
+      saturatedFat: (json['saturated_fat'] as num?)?.toDouble() ?? 0.0,
+      sugar: (json['sugar'] as num?)?.toDouble() ?? 0.0,
+      sodium: (json['sodium'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+}
+
+class Micronutrients {
+  final double vitaminC;
+  final double vitaminA;
+  final double iron;
+  final double calcium;
+  final double potassium;
+
+  Micronutrients({
+    required this.vitaminC,
+    required this.vitaminA,
+    required this.iron,
+    required this.calcium,
+    required this.potassium,
+  });
+
+  factory Micronutrients.fromJson(Map<String, dynamic> json) {
+    return Micronutrients(
+      vitaminC: (json['vitamin_c'] as num?)?.toDouble() ?? 0.0,
+      vitaminA: (json['vitamin_a'] as num?)?.toDouble() ?? 0.0,
+      iron: (json['iron'] as num?)?.toDouble() ?? 0.0,
+      calcium: (json['calcium'] as num?)?.toDouble() ?? 0.0,
+      potassium: (json['potassium'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+}
+
+class EnhancedTotalNutrition {
+  final double totalCalories;
+  final double totalProteins;
+  final double totalCarbohydrates;
+  final double totalFat;
+  final double totalFiber;
+  final double totalSugar;
+  final double totalSodium;
+
+  EnhancedTotalNutrition({
+    required this.totalCalories,
+    required this.totalProteins,
+    required this.totalCarbohydrates,
+    required this.totalFat,
+    required this.totalFiber,
+    required this.totalSugar,
+    required this.totalSodium,
+  });
+
+  factory EnhancedTotalNutrition.fromJson(Map<String, dynamic> json) {
+    return EnhancedTotalNutrition(
+      totalCalories: (json['total_calories'] as num?)?.toDouble() ?? 0.0,
+      totalProteins: (json['total_proteins'] as num?)?.toDouble() ?? 0.0,
+      totalCarbohydrates:
+          (json['total_carbohydrates'] as num?)?.toDouble() ?? 0.0,
+      totalFat: (json['total_fat'] as num?)?.toDouble() ?? 0.0,
+      totalFiber: (json['total_fiber'] as num?)?.toDouble() ?? 0.0,
+      totalSugar: (json['total_sugar'] as num?)?.toDouble() ?? 0.0,
+      totalSodium: (json['total_sodium'] as num?)?.toDouble() ?? 0.0,
+    );
+  }
+}
+
+class MealAnalysis {
+  final int overallHealthScore;
+  final String macronutrientBalance;
+  final String estimatedMealType;
+  final String cuisineType;
+  final List<String> cookingMethods;
+  final String nutritionalDensity;
+  final String portionAdequacy;
+
+  MealAnalysis({
+    required this.overallHealthScore,
+    required this.macronutrientBalance,
+    required this.estimatedMealType,
+    required this.cuisineType,
+    required this.cookingMethods,
+    required this.nutritionalDensity,
+    required this.portionAdequacy,
+  });
+
+  factory MealAnalysis.fromJson(Map<String, dynamic> json) {
+    return MealAnalysis(
+      overallHealthScore: json['overall_health_score'] ?? 0,
+      macronutrientBalance: json['macronutrient_balance'] ?? '',
+      estimatedMealType: json['estimated_meal_type'] ?? '',
+      cuisineType: json['cuisine_type'] ?? '',
+      cookingMethods: List<String>.from(json['cooking_methods'] ?? []),
+      nutritionalDensity: json['nutritional_density'] ?? '',
+      portionAdequacy: json['portion_adequacy'] ?? '',
+    );
+  }
+}
+
+class HealthInsights {
+  final List<String> dietaryBenefits;
+  final List<String> nutritionalConcerns;
+  final List<String> improvementSuggestions;
+
+  HealthInsights({
+    required this.dietaryBenefits,
+    required this.nutritionalConcerns,
+    required this.improvementSuggestions,
+  });
+
+  factory HealthInsights.fromJson(Map<String, dynamic> json) {
+    return HealthInsights(
+      dietaryBenefits: List<String>.from(json['dietary_benefits'] ?? []),
+      nutritionalConcerns: List<String>.from(
+        json['nutritional_concerns'] ?? [],
+      ),
+      improvementSuggestions: List<String>.from(
+        json['improvement_suggestions'] ?? [],
+      ),
+    );
+  }
+}
+
+class DashboardMetrics {
+  final double proteinPercentage;
+  final double carbPercentage;
+  final double fatPercentage;
+  final double fiberPer1000Cal;
+  final double sodiumPer1000Cal;
+
+  DashboardMetrics({
+    required this.proteinPercentage,
+    required this.carbPercentage,
+    required this.fatPercentage,
+    required this.fiberPer1000Cal,
+    required this.sodiumPer1000Cal,
+  });
+
+  factory DashboardMetrics.fromJson(Map<String, dynamic> json) {
+    return DashboardMetrics(
+      proteinPercentage:
+          (json['protein_percentage'] as num?)?.toDouble() ?? 0.0,
+      carbPercentage: (json['carb_percentage'] as num?)?.toDouble() ?? 0.0,
+      fatPercentage: (json['fat_percentage'] as num?)?.toDouble() ?? 0.0,
+      fiberPer1000Cal: (json['fiber_per_1000_cal'] as num?)?.toDouble() ?? 0.0,
+      sodiumPer1000Cal:
+          (json['sodium_per_1000_cal'] as num?)?.toDouble() ?? 0.0,
+    );
   }
 }

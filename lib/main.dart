@@ -22,9 +22,17 @@ void main() async {
   // Initialize Hive for local storage
   await Hive.initFlutter();
 
-  // Initialize boxes
-  await Hive.openBox(AppConstants.scanHistoryBox);
-  await Hive.openBox(AppConstants.preferencesBox);
+  // Initialize boxes for persistent storage
+  try {
+    await Hive.openBox(AppConstants.scanHistoryBox);
+    await Hive.openBox(AppConstants.preferencesBox);
+  } catch (e) {
+    // Handle Hive initialization errors gracefully
+    debugPrint('Hive initialization error: $e');
+    // Create boxes if they don't exist
+    await Hive.openBox(AppConstants.scanHistoryBox);
+    await Hive.openBox(AppConstants.preferencesBox);
+  }
 
   // Set preferred orientations
   await SystemChrome.setPreferredOrientations([
